@@ -1,0 +1,6 @@
+schema_version: 1
+profile_id: DEMO
+profile_version: "1"
+vehicle_target: SYNTHETIC_50T
+software_version: DEMO-1
+status: demo

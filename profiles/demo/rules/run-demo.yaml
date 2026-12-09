@@ -1,0 +1,9 @@
+id: DEMO_REX_RUNNING_002
+version: 1
+name: 合成运行反馈持续
+duration_ms: 400
+trigger: {signal: running, op: eq, value: 1}
+candidate:
+  name: 合成样例功率储备充足
+  before: {signal: reserve, op: ge, value: 16}
+  after: {signal: running, op: eq, value: 1}

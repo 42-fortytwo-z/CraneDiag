@@ -1,0 +1,4 @@
+request: {bus: drive, frame: DEMO_Command, signal: Request, max_age_ms: 350, unit: null}
+running: {bus: range, frame: DEMO_Feedback, signal: Running, max_age_ms: 350, unit: null}
+latch: {bus: range, frame: DEMO_Feedback, signal: Latch, max_age_ms: 350, unit: null}
+reserve: {bus: drive, frame: DEMO_Power, signal: Reserve, max_age_ms: 350, unit: kW}

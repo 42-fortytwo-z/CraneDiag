@@ -1,0 +1,66 @@
+{
+  "report_schema": 1,
+  "demo": true,
+  "session": {
+    "source": "normal.blf",
+    "source_sha256": "5e74f5a871aba327a2a05615fea78709908877e36da887176bdd9c11f0344a0f",
+    "profile": {
+      "schema_version": 1,
+      "profile_id": "DEMO",
+      "profile_version": "1",
+      "vehicle_target": "STC500C5HEV_2027",
+      "software_version": "DEMO-1",
+      "status": "demo"
+    },
+    "profile_file_sha256": {
+      "manifest.yaml": "4a5072cdb98e24da8429eacc299a4faf67c97bf39616951010b4083943e2ca1e",
+      "channels.yaml": "7565ab8a68c67b8ccb5854c4eca47ecb449eaee5bc674ae937e7212a643997d3",
+      "drive.dbc": "240372d6708ee6f5b6701a0a9e191ca954812f11a74952d1e8d31ffc3069550b",
+      "range.dbc": "f5701b7f04b6be3bbc2e68a1a8c8f72e1663589602ff811852baef94f311d9d6",
+      "signals.yaml": "6e71ee7e79cf6a0c16693933b1c58bb92f105d2e95c0583ff965f9f645b935eb",
+      "rules/rex.yaml": "35c2317b3c380d51e098490d97936136f96af62e7ac2b9b9911d4884518e989d"
+    },
+    "software_version_supplied": null,
+    "channel_map": {
+      "0": "drive",
+      "1": "range"
+    },
+    "timestamp_kind": "absolute",
+    "first_source_timestamp": "1700000000.0",
+    "elapsed_ns": "2400000000",
+    "session_id": "session_f46ca92b0ae1e42cc060d7fb44ff07611a049a5581e157aedc2d866a9e0b8fd4",
+    "case_id": null,
+    "clock": {
+      "source_kind": "absolute_source",
+      "source_value": "parser_decimal_seconds",
+      "relative_unit": "ns",
+      "precision_ns": null
+    }
+  },
+  "stats": {
+    "decoded_extended": 1,
+    "unknown_id": 1,
+    "read": 41,
+    "decoded_by_bus": {
+      "drive": 27,
+      "range": 13
+    }
+  },
+  "finding": {
+    "id": "DEMO_REX_START_001",
+    "rule_version": 1,
+    "name": "增程器收到启机请求但未运行",
+    "state": "NOT_TRIGGERED",
+    "reason": "CONDITION_NOT_MET",
+    "event_t_ns": null,
+    "cause_state": "NOT_EVALUATED",
+    "candidate": "样例启机功率储备不足，随后出现锁存",
+    "missing_signals": [],
+    "evidence": [],
+    "session_id": "session_f46ca92b0ae1e42cc060d7fb44ff07611a049a5581e157aedc2d866a9e0b8fd4",
+    "finding_id": "finding_6108c150bebba720a5742f096c0be6bde8972aeb8adaaee4301e3416ccfe4cc6"
+  },
+  "schema_version": "1.0",
+  "app_version": "0.3.0",
+  "report_id": "report_2eee977cb86e7d2619dd440f7eef544ba13ce664ac4c2545d315b147b95b8105"
+}

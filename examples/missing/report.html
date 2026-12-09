@@ -1,0 +1,169 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>CraneDiag DEMO</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{font:16px system-ui;max-width:950px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.35rem}pre{overflow:auto;background:#f5f7fa;padding:1rem}</style><h1>CraneDiag 离线诊断</h1><p><strong>DEMO 合成配置：不是实车结论。</strong></p><h2>增程器收到启机请求但未运行：现象成立</h2><p>证据不足，无法归因。缺失信号：reserve</p><h2>证据</h2><table><thead><tr><th>帧号</th><th>相对时间 s</th><th>总线</th><th>信号</th><th>物理值</th><th>单位</th><th>原始数据</th></tr></thead><tbody><tr><td>1</td><td>0.000000</td><td>drive</td><td>Request</td><td>1</td><td></td><td>03fa</td></tr><tr><td>2</td><td>0.000000</td><td>range</td><td>Running</td><td>0</td><td></td><td>00</td></tr><tr><td>13</td><td>1.000000</td><td>drive</td><td>Request</td><td>1</td><td></td><td>03fa</td></tr><tr><td>14</td><td>1.000000</td><td>range</td><td>Running</td><td>0</td><td></td><td>00</td></tr><tr><td>28</td><td>2.400000</td><td>range</td><td>Latch</td><td>1</td><td></td><td>02</td></tr></tbody></table><details><summary>完整报告数据</summary><pre>{
+  &quot;report_schema&quot;: 1,
+  &quot;demo&quot;: true,
+  &quot;session&quot;: {
+    &quot;source&quot;: &quot;missing.blf&quot;,
+    &quot;source_sha256&quot;: &quot;b3e3e91be821c555dd70ed9b3dbad917acb116ba1eff286b692c58c3a11f3348&quot;,
+    &quot;profile&quot;: {
+      &quot;schema_version&quot;: 1,
+      &quot;profile_id&quot;: &quot;DEMO&quot;,
+      &quot;profile_version&quot;: &quot;1&quot;,
+      &quot;vehicle_target&quot;: &quot;STC500C5HEV_2027&quot;,
+      &quot;software_version&quot;: &quot;DEMO-1&quot;,
+      &quot;status&quot;: &quot;demo&quot;
+    },
+    &quot;profile_file_sha256&quot;: {
+      &quot;manifest.yaml&quot;: &quot;4a5072cdb98e24da8429eacc299a4faf67c97bf39616951010b4083943e2ca1e&quot;,
+      &quot;channels.yaml&quot;: &quot;7565ab8a68c67b8ccb5854c4eca47ecb449eaee5bc674ae937e7212a643997d3&quot;,
+      &quot;drive.dbc&quot;: &quot;240372d6708ee6f5b6701a0a9e191ca954812f11a74952d1e8d31ffc3069550b&quot;,
+      &quot;range.dbc&quot;: &quot;f5701b7f04b6be3bbc2e68a1a8c8f72e1663589602ff811852baef94f311d9d6&quot;,
+      &quot;signals.yaml&quot;: &quot;6e71ee7e79cf6a0c16693933b1c58bb92f105d2e95c0583ff965f9f645b935eb&quot;,
+      &quot;rules/rex.yaml&quot;: &quot;35c2317b3c380d51e098490d97936136f96af62e7ac2b9b9911d4884518e989d&quot;
+    },
+    &quot;software_version_supplied&quot;: null,
+    &quot;channel_map&quot;: {
+      &quot;0&quot;: &quot;drive&quot;,
+      &quot;1&quot;: &quot;range&quot;
+    },
+    &quot;timestamp_kind&quot;: &quot;absolute&quot;,
+    &quot;first_source_timestamp&quot;: &quot;1700000000.0&quot;,
+    &quot;elapsed_ns&quot;: &quot;2400000000&quot;,
+    &quot;session_id&quot;: &quot;session_f53e7311ec6409e1d1daaeb7a20377ace90d4d3d0f1761dd61ff0ef078c5a5bc&quot;,
+    &quot;case_id&quot;: null,
+    &quot;clock&quot;: {
+      &quot;source_kind&quot;: &quot;absolute_source&quot;,
+      &quot;source_value&quot;: &quot;parser_decimal_seconds&quot;,
+      &quot;relative_unit&quot;: &quot;ns&quot;,
+      &quot;precision_ns&quot;: null
+    }
+  },
+  &quot;stats&quot;: {
+    &quot;decoded_extended&quot;: 1,
+    &quot;unknown_id&quot;: 1,
+    &quot;read&quot;: 28,
+    &quot;decoded_by_bus&quot;: {
+      &quot;drive&quot;: 14,
+      &quot;range&quot;: 13
+    }
+  },
+  &quot;finding&quot;: {
+    &quot;id&quot;: &quot;DEMO_REX_START_001&quot;,
+    &quot;rule_version&quot;: 1,
+    &quot;name&quot;: &quot;增程器收到启机请求但未运行&quot;,
+    &quot;state&quot;: &quot;TRIGGERED&quot;,
+    &quot;reason&quot;: &quot;DURATION_MET&quot;,
+    &quot;event_t_ns&quot;: &quot;1000000000&quot;,
+    &quot;cause_state&quot;: &quot;INSUFFICIENT&quot;,
+    &quot;candidate&quot;: &quot;样例启机功率储备不足，随后出现锁存&quot;,
+    &quot;missing_signals&quot;: [
+      &quot;reserve&quot;
+    ],
+    &quot;evidence&quot;: [
+      {
+        &quot;frame_seq&quot;: 1,
+        &quot;t_ns&quot;: &quot;0&quot;,
+        &quot;source_timestamp&quot;: &quot;1700000000.0&quot;,
+        &quot;channel&quot;: 0,
+        &quot;bus&quot;: &quot;drive&quot;,
+        &quot;frame&quot;: &quot;DEMO_Command&quot;,
+        &quot;signal&quot;: &quot;Request&quot;,
+        &quot;alias&quot;: &quot;request&quot;,
+        &quot;value&quot;: 1,
+        &quot;raw_value&quot;: 1,
+        &quot;unit&quot;: null,
+        &quot;can_id&quot;: 256,
+        &quot;extended&quot;: false,
+        &quot;data_hex&quot;: &quot;03fa&quot;,
+        &quot;session_id&quot;: &quot;session_f53e7311ec6409e1d1daaeb7a20377ace90d4d3d0f1761dd61ff0ef078c5a5bc&quot;,
+        &quot;finding_id&quot;: &quot;finding_0a4025c4a95ec922a50aada8a47d7916bcabaea02cd3b2df6f39ea3c7331700b&quot;,
+        &quot;quality&quot;: &quot;valid&quot;,
+        &quot;evidence_id&quot;: &quot;evidence_a224e8ed8db0baac06994550606e3db0b45c6396ad21741fab6870491765e001&quot;
+      },
+      {
+        &quot;frame_seq&quot;: 2,
+        &quot;t_ns&quot;: &quot;0&quot;,
+        &quot;source_timestamp&quot;: &quot;1700000000.0&quot;,
+        &quot;channel&quot;: 1,
+        &quot;bus&quot;: &quot;range&quot;,
+        &quot;frame&quot;: &quot;DEMO_Feedback&quot;,
+        &quot;signal&quot;: &quot;Running&quot;,
+        &quot;alias&quot;: &quot;running&quot;,
+        &quot;value&quot;: 0,
+        &quot;raw_value&quot;: 0,
+        &quot;unit&quot;: null,
+        &quot;can_id&quot;: 256,
+        &quot;extended&quot;: false,
+        &quot;data_hex&quot;: &quot;00&quot;,
+        &quot;session_id&quot;: &quot;session_f53e7311ec6409e1d1daaeb7a20377ace90d4d3d0f1761dd61ff0ef078c5a5bc&quot;,
+        &quot;finding_id&quot;: &quot;finding_0a4025c4a95ec922a50aada8a47d7916bcabaea02cd3b2df6f39ea3c7331700b&quot;,
+        &quot;quality&quot;: &quot;valid&quot;,
+        &quot;evidence_id&quot;: &quot;evidence_075906b588f882e7770a46e87170b18bc838f480bd1c388a4751ad54bdd7dd16&quot;
+      },
+      {
+        &quot;frame_seq&quot;: 13,
+        &quot;t_ns&quot;: &quot;1000000000&quot;,
+        &quot;source_timestamp&quot;: &quot;1700000001.0&quot;,
+        &quot;channel&quot;: 0,
+        &quot;bus&quot;: &quot;drive&quot;,
+        &quot;frame&quot;: &quot;DEMO_Command&quot;,
+        &quot;signal&quot;: &quot;Request&quot;,
+        &quot;alias&quot;: &quot;request&quot;,
+        &quot;value&quot;: 1,
+        &quot;raw_value&quot;: 1,
+        &quot;unit&quot;: null,
+        &quot;can_id&quot;: 256,
+        &quot;extended&quot;: false,
+        &quot;data_hex&quot;: &quot;03fa&quot;,
+        &quot;session_id&quot;: &quot;session_f53e7311ec6409e1d1daaeb7a20377ace90d4d3d0f1761dd61ff0ef078c5a5bc&quot;,
+        &quot;finding_id&quot;: &quot;finding_0a4025c4a95ec922a50aada8a47d7916bcabaea02cd3b2df6f39ea3c7331700b&quot;,
+        &quot;quality&quot;: &quot;valid&quot;,
+        &quot;evidence_id&quot;: &quot;evidence_2b665b4043374bb82413bc4eb774c8ca7600e519bee188dfcf0b20eb6e968e67&quot;
+      },
+      {
+        &quot;frame_seq&quot;: 14,
+        &quot;t_ns&quot;: &quot;1000000000&quot;,
+        &quot;source_timestamp&quot;: &quot;1700000001.0&quot;,
+        &quot;channel&quot;: 1,
+        &quot;bus&quot;: &quot;range&quot;,
+        &quot;frame&quot;: &quot;DEMO_Feedback&quot;,
+        &quot;signal&quot;: &quot;Running&quot;,
+        &quot;alias&quot;: &quot;running&quot;,
+        &quot;value&quot;: 0,
+        &quot;raw_value&quot;: 0,
+        &quot;unit&quot;: null,
+        &quot;can_id&quot;: 256,
+        &quot;extended&quot;: false,
+        &quot;data_hex&quot;: &quot;00&quot;,
+        &quot;session_id&quot;: &quot;session_f53e7311ec6409e1d1daaeb7a20377ace90d4d3d0f1761dd61ff0ef078c5a5bc&quot;,
+        &quot;finding_id&quot;: &quot;finding_0a4025c4a95ec922a50aada8a47d7916bcabaea02cd3b2df6f39ea3c7331700b&quot;,
+        &quot;quality&quot;: &quot;valid&quot;,
+        &quot;evidence_id&quot;: &quot;evidence_28b17f9777b23ab573a08dcb7c47fbc58fbd4a2fec91b3683f842aabb939a4fc&quot;
+      },
+      {
+        &quot;frame_seq&quot;: 28,
+        &quot;t_ns&quot;: &quot;2400000000&quot;,
+        &quot;source_timestamp&quot;: &quot;1700000002.4&quot;,
+        &quot;channel&quot;: 1,
+        &quot;bus&quot;: &quot;range&quot;,
+        &quot;frame&quot;: &quot;DEMO_Feedback&quot;,
+        &quot;signal&quot;: &quot;Latch&quot;,
+        &quot;alias&quot;: &quot;latch&quot;,
+        &quot;value&quot;: 1,
+        &quot;raw_value&quot;: 1,
+        &quot;unit&quot;: null,
+        &quot;can_id&quot;: 256,
+        &quot;extended&quot;: false,
+        &quot;data_hex&quot;: &quot;02&quot;,
+        &quot;session_id&quot;: &quot;session_f53e7311ec6409e1d1daaeb7a20377ace90d4d3d0f1761dd61ff0ef078c5a5bc&quot;,
+        &quot;finding_id&quot;: &quot;finding_0a4025c4a95ec922a50aada8a47d7916bcabaea02cd3b2df6f39ea3c7331700b&quot;,
+        &quot;quality&quot;: &quot;valid&quot;,
+        &quot;evidence_id&quot;: &quot;evidence_6dbbbb27502269d04da53edd5bcbf30ac1859353f0bbf105e3a5226b92c87dd1&quot;
+      }
+    ],
+    &quot;session_id&quot;: &quot;session_f53e7311ec6409e1d1daaeb7a20377ace90d4d3d0f1761dd61ff0ef078c5a5bc&quot;,
+    &quot;finding_id&quot;: &quot;finding_0a4025c4a95ec922a50aada8a47d7916bcabaea02cd3b2df6f39ea3c7331700b&quot;
+  },
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;app_version&quot;: &quot;0.3.0&quot;,
+  &quot;report_id&quot;: &quot;report_661e6237973545af549e1f930a37b7e9fea2cb8a81e034e9c8225cc8d7fe0aee&quot;
+}</pre></details></html>

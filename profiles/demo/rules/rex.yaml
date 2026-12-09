@@ -1,0 +1,12 @@
+id: DEMO_REX_START_001
+version: 1
+name: 增程器收到启机请求但未运行
+duration_ms: 1000
+trigger:
+  all:
+    - {signal: request, op: eq, value: 1}
+    - {signal: running, op: eq, value: 0}
+candidate:
+  name: 样例启机功率储备不足，随后出现锁存
+  before: {signal: reserve, op: lt, value: 16}
+  after: {signal: latch, op: eq, value: 1}

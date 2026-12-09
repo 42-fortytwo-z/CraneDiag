@@ -1,0 +1,169 @@
+{
+  "report_schema": 1,
+  "demo": true,
+  "session": {
+    "source": "missing.blf",
+    "source_sha256": "b3e3e91be821c555dd70ed9b3dbad917acb116ba1eff286b692c58c3a11f3348",
+    "profile": {
+      "schema_version": 1,
+      "profile_id": "DEMO",
+      "profile_version": "1",
+      "vehicle_target": "STC500C5HEV_2027",
+      "software_version": "DEMO-1",
+      "status": "demo"
+    },
+    "profile_file_sha256": {
+      "manifest.yaml": "4a5072cdb98e24da8429eacc299a4faf67c97bf39616951010b4083943e2ca1e",
+      "channels.yaml": "7565ab8a68c67b8ccb5854c4eca47ecb449eaee5bc674ae937e7212a643997d3",
+      "drive.dbc": "240372d6708ee6f5b6701a0a9e191ca954812f11a74952d1e8d31ffc3069550b",
+      "range.dbc": "f5701b7f04b6be3bbc2e68a1a8c8f72e1663589602ff811852baef94f311d9d6",
+      "signals.yaml": "6e71ee7e79cf6a0c16693933b1c58bb92f105d2e95c0583ff965f9f645b935eb",
+      "rules/rex.yaml": "35c2317b3c380d51e098490d97936136f96af62e7ac2b9b9911d4884518e989d"
+    },
+    "software_version_supplied": null,
+    "channel_map": {
+      "0": "drive",
+      "1": "range"
+    },
+    "timestamp_kind": "absolute",
+    "first_source_timestamp": "1700000000.0",
+    "elapsed_ns": "2400000000",
+    "session_id": "session_f53e7311ec6409e1d1daaeb7a20377ace90d4d3d0f1761dd61ff0ef078c5a5bc",
+    "case_id": null,
+    "clock": {
+      "source_kind": "absolute_source",
+      "source_value": "parser_decimal_seconds",
+      "relative_unit": "ns",
+      "precision_ns": null
+    }
+  },
+  "stats": {
+    "decoded_extended": 1,
+    "unknown_id": 1,
+    "read": 28,
+    "decoded_by_bus": {
+      "drive": 14,
+      "range": 13
+    }
+  },
+  "finding": {
+    "id": "DEMO_REX_START_001",
+    "rule_version": 1,
+    "name": "增程器收到启机请求但未运行",
+    "state": "TRIGGERED",
+    "reason": "DURATION_MET",
+    "event_t_ns": "1000000000",
+    "cause_state": "INSUFFICIENT",
+    "candidate": "样例启机功率储备不足，随后出现锁存",
+    "missing_signals": [
+      "reserve"
+    ],
+    "evidence": [
+      {
+        "frame_seq": 1,
+        "t_ns": "0",
+        "source_timestamp": "1700000000.0",
+        "channel": 0,
+        "bus": "drive",
+        "frame": "DEMO_Command",
+        "signal": "Request",
+        "alias": "request",
+        "value": 1,
+        "raw_value": 1,
+        "unit": null,
+        "can_id": 256,
+        "extended": false,
+        "data_hex": "03fa",
+        "session_id": "session_f53e7311ec6409e1d1daaeb7a20377ace90d4d3d0f1761dd61ff0ef078c5a5bc",
+        "finding_id": "finding_0a4025c4a95ec922a50aada8a47d7916bcabaea02cd3b2df6f39ea3c7331700b",
+        "quality": "valid",
+        "evidence_id": "evidence_a224e8ed8db0baac06994550606e3db0b45c6396ad21741fab6870491765e001"
+      },
+      {
+        "frame_seq": 2,
+        "t_ns": "0",
+        "source_timestamp": "1700000000.0",
+        "channel": 1,
+        "bus": "range",
+        "frame": "DEMO_Feedback",
+        "signal": "Running",
+        "alias": "running",
+        "value": 0,
+        "raw_value": 0,
+        "unit": null,
+        "can_id": 256,
+        "extended": false,
+        "data_hex": "00",
+        "session_id": "session_f53e7311ec6409e1d1daaeb7a20377ace90d4d3d0f1761dd61ff0ef078c5a5bc",
+        "finding_id": "finding_0a4025c4a95ec922a50aada8a47d7916bcabaea02cd3b2df6f39ea3c7331700b",
+        "quality": "valid",
+        "evidence_id": "evidence_075906b588f882e7770a46e87170b18bc838f480bd1c388a4751ad54bdd7dd16"
+      },
+      {
+        "frame_seq": 13,
+        "t_ns": "1000000000",
+        "source_timestamp": "1700000001.0",
+        "channel": 0,
+        "bus": "drive",
+        "frame": "DEMO_Command",
+        "signal": "Request",
+        "alias": "request",
+        "value": 1,
+        "raw_value": 1,
+        "unit": null,
+        "can_id": 256,
+        "extended": false,
+        "data_hex": "03fa",
+        "session_id": "session_f53e7311ec6409e1d1daaeb7a20377ace90d4d3d0f1761dd61ff0ef078c5a5bc",
+        "finding_id": "finding_0a4025c4a95ec922a50aada8a47d7916bcabaea02cd3b2df6f39ea3c7331700b",
+        "quality": "valid",
+        "evidence_id": "evidence_2b665b4043374bb82413bc4eb774c8ca7600e519bee188dfcf0b20eb6e968e67"
+      },
+      {
+        "frame_seq": 14,
+        "t_ns": "1000000000",
+        "source_timestamp": "1700000001.0",
+        "channel": 1,
+        "bus": "range",
+        "frame": "DEMO_Feedback",
+        "signal": "Running",
+        "alias": "running",
+        "value": 0,
+        "raw_value": 0,
+        "unit": null,
+        "can_id": 256,
+        "extended": false,
+        "data_hex": "00",
+        "session_id": "session_f53e7311ec6409e1d1daaeb7a20377ace90d4d3d0f1761dd61ff0ef078c5a5bc",
+        "finding_id": "finding_0a4025c4a95ec922a50aada8a47d7916bcabaea02cd3b2df6f39ea3c7331700b",
+        "quality": "valid",
+        "evidence_id": "evidence_28b17f9777b23ab573a08dcb7c47fbc58fbd4a2fec91b3683f842aabb939a4fc"
+      },
+      {
+        "frame_seq": 28,
+        "t_ns": "2400000000",
+        "source_timestamp": "1700000002.4",
+        "channel": 1,
+        "bus": "range",
+        "frame": "DEMO_Feedback",
+        "signal": "Latch",
+        "alias": "latch",
+        "value": 1,
+        "raw_value": 1,
+        "unit": null,
+        "can_id": 256,
+        "extended": false,
+        "data_hex": "02",
+        "session_id": "session_f53e7311ec6409e1d1daaeb7a20377ace90d4d3d0f1761dd61ff0ef078c5a5bc",
+        "finding_id": "finding_0a4025c4a95ec922a50aada8a47d7916bcabaea02cd3b2df6f39ea3c7331700b",
+        "quality": "valid",
+        "evidence_id": "evidence_6dbbbb27502269d04da53edd5bcbf30ac1859353f0bbf105e3a5226b92c87dd1"
+      }
+    ],
+    "session_id": "session_f53e7311ec6409e1d1daaeb7a20377ace90d4d3d0f1761dd61ff0ef078c5a5bc",
+    "finding_id": "finding_0a4025c4a95ec922a50aada8a47d7916bcabaea02cd3b2df6f39ea3c7331700b"
+  },
+  "schema_version": "1.0",
+  "app_version": "0.3.0",
+  "report_id": "report_661e6237973545af549e1f930a37b7e9fea2cb8a81e034e9c8225cc8d7fe0aee"
+}

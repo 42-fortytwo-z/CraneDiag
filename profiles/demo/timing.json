@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "name": "DEMO 合成周期核验",
+  "source": "CraneDiag 合成样例，分别设置满足上限、超出上限和未观测三种情况",
+  "demo": true,
+  "window_ms": {
+    "start": 0,
+    "end": 2400
+  },
+  "checks": [
+    {
+      "name": "合成正常间隔",
+      "channel": 1,
+      "can_id": "0x100",
+      "extended": false,
+      "fd": false,
+      "direction": "RX",
+      "period_ms": 200,
+      "max_gap_ms": 250
+    },
+    {
+      "name": "合成超限间隔",
+      "channel": 0,
+      "can_id": "0x100",
+      "extended": false,
+      "fd": false,
+      "direction": "RX",
+      "period_ms": 100,
+      "max_gap_ms": 150
+    },
+    {
+      "name": "合成未观测报文",
+      "channel": 0,
+      "can_id": "0x555",
+      "extended": false,
+      "fd": false,
+      "direction": "RX",
+      "period_ms": 200,
+      "max_gap_ms": 250
+    }
+  ]
+}

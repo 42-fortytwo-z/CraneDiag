@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cranediag.local/contracts/v1/evidence.schema.json",
+  "type": "object",
+  "required": [
+    "evidence_id",
+    "session_id",
+    "finding_id",
+    "frame_seq",
+    "t_ns",
+    "source_timestamp",
+    "channel",
+    "bus",
+    "frame",
+    "signal",
+    "alias",
+    "value",
+    "raw_value",
+    "unit",
+    "can_id",
+    "extended",
+    "data_hex",
+    "quality"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^evidence_[0-9a-f]{64}$"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^session_[0-9a-f]{64}$"
+    },
+    "finding_id": {
+      "type": "string",
+      "pattern": "^finding_[0-9a-f]{64}$"
+    },
+    "frame_seq": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "t_ns": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,18})$"
+    },
+    "source_timestamp": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "bus": {
+      "type": "string"
+    },
+    "frame": {
+      "type": "string"
+    },
+    "signal": {
+      "type": "string"
+    },
+    "alias": {
+      "type": "string"
+    },
+    "value": {
+      "type": "number"
+    },
+    "raw_value": {
+      "type": "number"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "can_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 536870911
+    },
+    "extended": {
+      "type": "boolean"
+    },
+    "data_hex": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{2}){0,64}$"
+    },
+    "quality": {
+      "enum": [
+        "valid"
+      ]
+    }
+  }
+}

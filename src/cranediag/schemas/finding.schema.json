@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cranediag.local/contracts/v1/finding.schema.json",
+  "type": "object",
+  "required": [
+    "finding_id",
+    "session_id",
+    "id",
+    "rule_version",
+    "name",
+    "state",
+    "reason",
+    "event_t_ns",
+    "cause_state",
+    "candidate",
+    "missing_signals",
+    "evidence"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "pattern": "^finding_[0-9a-f]{64}$"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^session_[0-9a-f]{64}$"
+    },
+    "id": {
+      "type": "string"
+    },
+    "rule_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "name": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "TRIGGERED",
+        "NOT_TRIGGERED",
+        "UNKNOWN"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "event_t_ns": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,18})$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cause_state": {
+      "enum": [
+        "SUPPORTED",
+        "INSUFFICIENT",
+        "REFUTED",
+        "NOT_EVALUATED",
+        "SUSPECTED",
+        "HUMAN_CONFIRMED"
+      ]
+    },
+    "candidate": {
+      "type": "string"
+    },
+    "missing_signals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "evidence.schema.json"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "TRIGGERED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event_t_ns": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "event_t_ns": {
+            "type": "null"
+          },
+          "cause_state": {
+            "const": "NOT_EVALUATED"
+          }
+        }
+      }
+    }
+  ]
+}

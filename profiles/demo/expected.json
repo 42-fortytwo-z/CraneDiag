@@ -1,0 +1,7 @@
+{
+  "normal": ["NOT_TRIGGERED", "NOT_EVALUATED"],
+  "abnormal": ["TRIGGERED", "SUPPORTED"],
+  "missing": ["TRIGGERED", "INSUFFICIENT"],
+  "stale": ["UNKNOWN", "NOT_EVALUATED"],
+  "short": ["UNKNOWN", "NOT_EVALUATED"]
+}

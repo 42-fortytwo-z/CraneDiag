@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cranediag.local/contracts/v1/session.schema.json",
+  "type": "object",
+  "required": [
+    "session_id",
+    "case_id",
+    "source",
+    "source_sha256",
+    "profile",
+    "profile_file_sha256",
+    "software_version_supplied",
+    "channel_map",
+    "timestamp_kind",
+    "first_source_timestamp",
+    "elapsed_ns",
+    "clock"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "pattern": "^session_[0-9a-f]{64}$"
+    },
+    "case_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^case_[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[^/\\\\:]{1,255}$"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "profile_id",
+        "profile_version",
+        "software_version",
+        "schema_version",
+        "status",
+        "vehicle_target"
+      ],
+      "properties": {
+        "profile_id": {
+          "enum": [
+            "DEMO"
+          ]
+        },
+        "profile_version": {
+          "type": "string"
+        },
+        "software_version": {
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "status": {
+          "enum": [
+            "demo"
+          ]
+        },
+        "vehicle_target": {
+          "type": "string"
+        }
+      }
+    },
+    "profile_file_sha256": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "software_version_supplied": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "channel_map": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "timestamp_kind": {
+      "enum": [
+        "relative",
+        "absolute"
+      ]
+    },
+    "first_source_timestamp": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "elapsed_ns": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,18})$"
+    },
+    "clock": {
+      "type": "object",
+      "required": [
+        "source_kind",
+        "source_value",
+        "relative_unit",
+        "precision_ns"
+      ],
+      "properties": {
+        "source_kind": {
+          "enum": [
+            "elapsed",
+            "absolute_source"
+          ]
+        },
+        "source_value": {
+          "enum": [
+            "parser_decimal_seconds"
+          ]
+        },
+        "relative_unit": {
+          "enum": [
+            "ns"
+          ]
+        },
+        "precision_ns": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

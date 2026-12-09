@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cranediag"
+version = "1.0.0rc14"
+requires-python = ">=3.12"
+dependencies = ["python-can==4.6.1", "cantools==41.0.2", "PyYAML==6.0.3", "jsonschema==4.26.0", "pydantic==2.12.5"]
+
+[project.optional-dependencies]
+gui = ["PySide6==6.10.1", "pyqtgraph==0.14.0"]
+dev = ["pytest==8.4.2", "ruff==0.14.10"]
+
+[project.scripts]
+cranediag = "cranediag.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.setuptools.package-data]
+cranediag = ["schemas/*.json", "assets/*.ico"]
