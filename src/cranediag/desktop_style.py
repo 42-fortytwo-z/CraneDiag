@@ -134,6 +134,9 @@ def glyph(kind, color):
                 p.drawRoundedRect(QRectF(x, y, 5, 5), 1, 1)
     elif kind == "signals":
         lines((2, 11), (5, 11), (8, 5), (11, 15), (14, 8), (18, 8))
+    elif kind == "model":
+        p.drawRoundedRect(QRectF(2, 3, 16, 14), 2, 2)
+        lines((8, 7), (13, 10), (8, 13), (8, 7))
     elif kind == "frames":
         for y in (5, 10, 15):
             lines((3, y), (4, y))

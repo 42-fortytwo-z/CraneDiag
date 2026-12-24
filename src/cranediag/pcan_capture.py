@@ -101,7 +101,7 @@ def _receive(driver, handle, writer, stats, duration, progress, cancelled):
     return stopped
 
 
-def record(out, channel, bitrate, *, duration=5, progress=None, cancelled=None, symptom=None):
+def record(out, channel, bitrate, *, duration=5, progress=None, cancelled=None, symptom=None, recording=None):
     """Record until the deadline, or until cancelled when duration is None."""
     if bitrate not in BITRATES or (duration is not None and not 0 < duration <= 30):
         raise ValueError("请选择受支持的经典 CAN 波特率和采集时长。")
@@ -112,4 +112,5 @@ def record(out, channel, bitrate, *, duration=5, progress=None, cancelled=None, 
         def receive(writer, stats):
             return _receive(driver, handle, writer, stats, duration, progress, cancelled)
 
-        return record_hardware(out, "pcan", device.name, f"0x{channel:02X}", bitrate, duration, receive, symptom=symptom)
+        return record_hardware(out, "pcan", device.name, f"0x{channel:02X}", bitrate, duration, receive,
+                               symptom=symptom, recording=recording)

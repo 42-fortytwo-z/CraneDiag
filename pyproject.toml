@@ -19,4 +19,4 @@ cranediag = "cranediag.cli:main"
 pythonpath = ["src"]
 
 [tool.setuptools.package-data]
-cranediag = ["schemas/*.json", "assets/*.ico"]
+cranediag = ["schemas/*.json", "assets/*.ico", "assets/rd-crane.png"]

@@ -18,10 +18,10 @@ def inspect_dm2(log, *, limit=PREVIEW_LIMIT, cancelled=None):
     return _inspect(log, (DM2,), limit, cancelled)[0]
 
 
-def inspect_faults(log, *, limit=PREVIEW_LIMIT, cancelled=None, dbc_files=(), preview=None):
+def inspect_faults(log, *, limit=PREVIEW_LIMIT, cancelled=None, dbc_files=(), preview=None, on_frame=None):
     dbc = DbcFaultObserver(dbc_files)
-    current, history = _inspect(log, (DM1, DM2), limit, cancelled, dbc=dbc, preview=preview)
-    shared = {"scanned_frames", "reader_quality", "capture_quality"}
+    current, history = _inspect(log, (DM1, DM2), limit, cancelled, dbc=dbc, preview=preview, on_frame=on_frame)
+    shared = {"scanned_frames", "reader_quality", "capture_quality", "timebase"}
     return {
         "schema_version": "1.0", "app_version": __version__, "protocol": "J1939_AUTO",
         "source": current["source"], "source_sha256": current["source_sha256"],
@@ -100,7 +100,7 @@ class _Inspection:
                 "messages": self.messages, "issues": self.decoder.issues, "dtc_summary": summary}
 
 
-def _inspect(log, pgns, limit, cancelled, *, dbc=None, preview=None):
+def _inspect(log, pgns, limit, cancelled, *, dbc=None, preview=None, on_frame=None):
     if type(limit) is not int or not 1 <= limit <= PREVIEW_LIMIT:
         raise ValueError(f"预览上限应在 1 至 {PREVIEW_LIMIT} 之间")
 
@@ -113,12 +113,16 @@ def _inspect(log, pgns, limit, cancelled, *, dbc=None, preview=None):
                 inspection.accept(frame)
             if dbc is not None:
                 dbc.accept(frame)
+            if on_frame is not None:
+                on_frame(frame)
         for inspection in inspections:
             inspection.decoder.finish()
     stats = {"scanned_frames": source.stats["read"],
              "reader_quality": {key: value for key, value in source.stats.items() if key != "read"}}
+    if on_frame is not None:
+        stats["timebase"] = {"source": source.time_source,
+                             "origin_ns": str(source.first_wall_ns) if source.first_wall_ns is not None else None}
     capture_quality = read_capture_quality(log, source_hash)
     if capture_quality is not None:
         stats["capture_quality"] = capture_quality
     return [inspection.report(log, source_hash, stats) for inspection in inspections]
-

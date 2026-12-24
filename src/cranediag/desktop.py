@@ -314,6 +314,7 @@ class MainWindow(QMainWindow):
         lockup = QHBoxLayout()
         lockup.setSpacing(8)
         brand = QLabel()
+        self.brand_icon = brand
         brand.setPixmap(self.windowIcon().pixmap(QSize(36, 36), self.devicePixelRatioF()))
         lockup.addWidget(brand)
         name = QVBoxLayout()
@@ -324,7 +325,7 @@ class MainWindow(QMainWindow):
         name.addWidget(intro)
         lockup.addLayout(name, 1)
         nav.addLayout(lockup)
-        nav.addSpacing(20)
+        nav.addSpacing(10 if edition.engineering else 20)
         self.nav_layout = nav
         outer.addWidget(rail)
 
@@ -334,6 +335,7 @@ class MainWindow(QMainWindow):
         stage.setSpacing(12)
         outer.addWidget(page, 1)
         head = QHBoxLayout()
+        self.app_bar = head
         head.setSpacing(8)
         hlabels = QVBoxLayout()
         hlabels.setSpacing(2)
@@ -555,6 +557,7 @@ class MainWindow(QMainWindow):
         import_scroll.viewport().setAutoFillBackground(False)
         sidebar.setAutoFillBackground(False)
         body.addWidget(import_scroll)
+        self.import_scroll = import_scroll
 
         footer, fl = self.card("StatusBar", (11, 7, 11, 7))
         self.status = QLabel("就绪 · 选择日志或试跑样例。")

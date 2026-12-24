@@ -372,10 +372,13 @@ def tracker_for(symptom, vehicle):
 
 def _bindings(symptom, vehicle, paths):
     wanted = defaultdict(list)
-    for key in FIELDS[symptom]:
+    fields = FIELDS[symptom] if symptom is not None else dict.fromkeys(
+        key for names in FIELDS.values() for key in names
+    )
+    for key in fields:
         for message, name in SPECS[key][1].items():
             wanted[message].append((key, name))
-    bindings, sources = {}, []
+    bindings, sources, conflicts = {}, [], set()
     for path in paths:
         with path.open("rb") as stream:
             raw = stream.read(4 * 1024**2 + 1)
@@ -392,6 +395,10 @@ def _bindings(symptom, vehicle, paths):
             matched = [(key, signals[name]) for key, name in wanted.get(message.name, ()) if name in signals]
             if matched and message.cycle_time:
                 ident = (message.frame_id, message.is_extended_frame, message.is_fd, message.length)
+                if symptom is None and (ident in bindings or ident in conflicts):
+                    conflicts.add(ident)
+                    bindings.pop(ident, None)
+                    continue
                 bindings[ident] = (message, matched)
                 matched_source = True
         if matched_source:

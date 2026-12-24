@@ -179,7 +179,7 @@ def receive(driver, writer, stats, progress, cancelled):
     return cancelled()
 
 
-def record(out, device, bitrate, *, channel, progress, cancelled, symptom=None):
+def record(out, device, bitrate, *, channel, progress, cancelled, symptom=None, recording=None):
     with sdk() as driver:
         if device not in enumerate_devices(driver):
             raise RuntimeError("设备已断开，请重新识别。")
@@ -198,6 +198,7 @@ def record(out, device, bitrate, *, channel, progress, cancelled, symptom=None):
         checked("连接设备", bind(driver, "tsapp_connect", [])(), driver)
         try:
             return record_hardware(out, "tsmaster", device.label, str(channel + 1), bitrate, None,
-                                   lambda writer, stats: receive(driver, writer, stats, progress, cancelled), symptom=symptom)
+                                   lambda writer, stats: receive(driver, writer, stats, progress, cancelled),
+                                   symptom=symptom, recording=recording)
         finally:
             bind(driver, "tsapp_disconnect", [])()

@@ -9,6 +9,11 @@ from cantools.database.can import Message
 from cantools.database.errors import DecodeError
 
 MAX_FILES = 16
+FAULT_LEVELS = {
+    (1, "level 1-light fault"): "一级故障",
+    (2, "level 2-more severe fault"): "二级故障",
+    (3, "level3-most severe fault"): "三级故障",
+}
 MAX_DBC_BYTES = 4 * 1024**2
 GROUP_LIMIT = 2000
 FAULT_NAME = re.compile(r"fault|fult|flt|err|dtc", re.IGNORECASE)
@@ -54,6 +59,8 @@ def _fault_signals(message):
         if choices.get(0, "").casefold() not in NORMAL:
             continue
         active = {value: text for value, text in choices.items() if text.casefold() in FAULT}
+        active.update({value: FAULT_LEVELS[value, text.casefold()] for value, text in choices.items()
+                       if (value, text.casefold()) in FAULT_LEVELS})
         own = positions[signal.name]
         if (not active or not own.issubset(range(message.length * 8))
                 or any(own & bits for name, bits in positions.items() if name != signal.name)):

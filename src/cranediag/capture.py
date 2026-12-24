@@ -3,6 +3,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from dataclasses import dataclass
+from datetime import datetime
 import json
 from pathlib import Path
 from queue import Empty, Full, Queue
@@ -17,6 +18,8 @@ from can.interfaces.virtual import VirtualBus
 from .demo import sample_frames
 from .editions import resource_root
 from .profile import sha
+from .adapters.timestamps import CHINA
+from .recordings import LogBundle, RecordingOptions
 from .storage import atomic_write
 
 CHANNELS = (0, 1)
@@ -119,7 +122,7 @@ def _record(writer, frames, stats, buffer_size, progress, cancelled):
 
 def read_capture_quality(log, source_hash):
     """Associate a generated recording only with its matching capture metadata."""
-    if log.name not in ("virtual.blf", "pcan.blf", "tsmaster.blf", "partial.blf"):
+    if log.suffix.lower() not in (".asc", ".blf"):
         return None
     try:
         with log.with_name("capture.json").open("rb") as source:
@@ -129,15 +132,17 @@ def read_capture_quality(log, source_hash):
         data = json.loads(raw)
     except (OSError, ValueError, RecursionError):
         return None
-    if (not isinstance(data, dict) or data.get("log") != log.name
-            or data.get("log_sha256") != source_hash
-            or data.get("state") not in ("COMPLETE", "STOPPED", "INCOMPLETE")):
+    if not isinstance(data, dict) or data.get("state") not in ("COMPLETE", "STOPPED", "INCOMPLETE"):
         return None
+    primary = data.get("log") == log.name and data.get("log_sha256") == source_hash
+    files = data.get("files")
+    recorded = isinstance(files, list) and any(isinstance(item, dict) and item.get("name") == log.name
+                                                and item.get("sha256") == source_hash for item in files)
     virtual = data.get("backend") == "virtual" and data.get("simulation") is True
     physical = (data.get("backend") in ("pcan", "tsmaster") and data.get("simulation") is False
                 and data.get("listen_only") is True)
-    if not ((virtual and log.name in ("virtual.blf", "partial.blf"))
-            or (physical and log.name in ("pcan.blf", "tsmaster.blf", "partial.blf"))):
+    if not ((virtual and primary and log.name in ("virtual.blf", "partial.blf"))
+            or (physical and (recorded or (primary and log.name in ("pcan.blf", "tsmaster.blf", "partial.blf"))))):
         return None
     counts = ("received", "recorded", "queue_dropped", "receive_timeouts")
     if any(type(data.get(key)) is not int or data[key] < 0 for key in counts):
@@ -145,12 +150,13 @@ def read_capture_quality(log, source_hash):
     return {**{key: data[key] for key in counts}, "state": data["state"], "driver_dropped": None}
 
 
-def record_hardware(out, backend, device, channel, bitrate, duration, receive, *, symptom=None):
-    """Stream an opened receive-only adapter to a BLF with matching metadata."""
-    directory = Path(mkdtemp(prefix=f"CraneDiag-{backend.upper()}-", dir=Path(out).resolve()))
+def record_hardware(out, backend, device, channel, bitrate, duration, receive, *, symptom=None, recording=None):
+    """Save recordings in a unique folder and retain recoverable files on write failure."""
+    options = (recording or RecordingOptions()).validate()
+    start = datetime.now(CHINA)
+    directory = Path(mkdtemp(prefix=f"CraneDiag-{backend.upper()}-{start:%Y%m%d_%H%M%S}-", dir=Path(out).resolve()))
     if symptom:
         atomic_write(directory / "symptom_input.json", json.dumps(symptom, ensure_ascii=False, indent=2) + "\n")
-    pending = directory / "recording.part"
     report = directory / "capture.json"
     stats = {
         "backend": backend, "simulation": False, "listen_only": True, "bitrate": bitrate,
@@ -161,7 +167,7 @@ def record_hardware(out, backend, device, channel, bitrate, duration, receive, *
     }
     log = None
     try:
-        with BLFWriter(pending) as writer:
+        with LogBundle(directory, options, backend, start) as writer:
             stopped = receive(writer, stats)
         stats["received"] = stats["recorded"]
         stats["channels"] = {"0": stats["recorded"]}
@@ -171,18 +177,10 @@ def record_hardware(out, backend, device, channel, bitrate, duration, receive, *
             stats["state"] = "INCOMPLETE"
         else:
             stats["state"] = "COMPLETE"
-        if stats["recorded"]:
-            log = directory / (f"{backend}.blf" if stats["state"] == "COMPLETE" else "partial.blf")
-            pending.replace(log)
-            stats.update(log=log.name, log_sha256=sha(log))
-        else:
-            pending.unlink()
+        log = writer.commit(stats)
         atomic_write(report, json.dumps(stats, ensure_ascii=False, indent=2) + "\n")
-    except Exception:
-        pending.unlink(missing_ok=True)
-        if log is not None:
-            log.unlink(missing_ok=True)
-        raise
+    except OSError as exc:
+        raise OSError(f"录制写入失败，已保留现场文件。请检查 {directory} · {exc}") from exc
     return CaptureResult(log, report, stats)
 
 
@@ -224,4 +222,3 @@ def record_demo(out: Path, *, case="abnormal", buffer_size=256, progress=None, c
             exc.add_note(f"无法保存失败状态：{cleanup_error}")
         raise
     return CaptureResult(log, report, stats)
-
